@@ -29,7 +29,7 @@ namespace AppserverIo\Configuration;
  * @link      http://github.com/appserver-io/configuration
  * @link      http://www.appserver.io
  */
-class ConfigurationTest extends \PHPUnit_Framework_TestCase
+class ConfigurationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class ConfigurationTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->configuration = new Configuration();
     }
@@ -297,10 +297,10 @@ class ConfigurationTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \Exception
      */
     public function testCallMagicFunctionNoGetterOrSetter()
     {
+        $this->expectException(\Exception::class);
         $this->configuration->someUnknownPath();
     }
 
