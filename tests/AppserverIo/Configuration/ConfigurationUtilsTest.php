@@ -29,7 +29,7 @@ namespace AppserverIo\Configuration;
  * @link      http://github.com/appserver-io/configuration
  * @link      http://www.appserver.io
  */
-class ConfigurationUtilsTest extends \PHPUnit_Framework_TestCase
+class ConfigurationUtilsTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class ConfigurationUtilsTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->configurationUtils = ConfigurationUtils::singleton();
     }
@@ -71,10 +71,10 @@ class ConfigurationUtilsTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException AppserverIo\Configuration\ConfigurationException
      */
     public function testValidateFileWithInvalidExtensionAndException()
     {
+        $this->expectException(\AppserverIo\Configuration\ConfigurationException::class);
         $this->configurationUtils->validateFile(
             __DIR__ . '/_files/META-INF/xml.xsd',
             __DIR__ . '/_files/META-INF/appserver.xsd',
@@ -87,10 +87,10 @@ class ConfigurationUtilsTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException AppserverIo\Configuration\ConfigurationException
      */
     public function testValidateFileWithException()
     {
+        $this->expectException(\AppserverIo\Configuration\ConfigurationException::class);
         $this->configurationUtils->validateFile(
             __DIR__ . '/_files/META-INF/appserver-03-ds.xml',
             __DIR__ . '/_files/META-INF/appserver.xsd',
